@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Iwanke Games">
+  <path d="M44 104 A56 56 0 0 1 156 104 Z" fill="#7E8F63"/>
+  <ellipse cx="80" cy="90" rx="10" ry="4.5" fill="#E0352B" transform="rotate(14 80 90)"/>
+  <ellipse cx="120" cy="90" rx="10" ry="4.5" fill="#E0352B" transform="rotate(-14 120 90)"/>
+  <path d="M58 104 L78 166 L100 122 L122 166 L142 104" fill="none" stroke="#7E8F63" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48 104 C34 128 26 152 38 166 C46 174 58 168 54 159" fill="none" stroke="#7E8F63" stroke-width="12" stroke-linecap="round"/>
+  <path d="M152 104 C166 128 174 152 162 166 C154 174 142 168 146 159" fill="none" stroke="#7E8F63" stroke-width="12" stroke-linecap="round"/>
+  <path d="M24 190 H66 V184 H86 V178 H114 V184 H134 V190 H176" fill="none" stroke="#7E8F63" stroke-width="4"/>
+</svg>

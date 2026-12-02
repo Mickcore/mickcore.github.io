@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iwanke Games · by Mickcore</title>
+<meta name="description" content="Iwanke Games: estudio independiente colombiano. Juegos low poly con historia: RPG táctico, sigilo, folclore latinoamericano y más.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Iwanke Games · by Mickcore">
+<meta property="og:description" content="Juegos low poly con historia, hechos en Colombia.">
+<meta property="og:image" content="img/cthulhu.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E0F0C; --surface:#16170F; --card:#1C1E18; --line:#2A2D23;
+    --bone:#ECE8DC; --muted:#A7A293; --moss:#7E8F63; --moss-l:#8FA06E; --red:#E0352B;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--bone);font-family:'Space Grotesk',system-ui,sans-serif;font-size:17px;line-height:1.6}
+  a{color:var(--moss-l)} a:hover{color:var(--bone)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .display{font-family:'Unbounded',sans-serif}
+  .steps{height:12px;width:220px;color:#3E4A2E}
+
+  /* Navegación */
+  header{position:sticky;top:0;z-index:10;background:rgba(14,15,12,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 24px;max-width:1120px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--bone)}
+  .brand img{width:36px;height:36px}
+  .brand span{font-family:'Unbounded',sans-serif;font-weight:900;letter-spacing:.04em;font-size:16px}
+  .nav ul{list-style:none;display:flex;gap:20px;margin:0;padding:0;flex-wrap:wrap}
+  .nav ul a{color:var(--muted);text-decoration:none;font-weight:500}
+  .nav ul a:hover{color:var(--bone)}
+
+  /* Portada */
+  .hero{padding:88px 0 72px;border-bottom:1px solid var(--line)}
+  .hero .wrap{display:flex;align-items:center;gap:48px;flex-wrap:wrap}
+  .hero-mark{width:240px;height:240px;flex:0 0 auto}
+  .hero-text{flex:1 1 420px}
+  .hero h1{margin:0;font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(52px,9vw,96px);line-height:1;letter-spacing:.02em}
+  .hero .games{font-family:'Unbounded',sans-serif;font-weight:500;font-size:clamp(18px,2.6vw,26px);letter-spacing:.62em;color:var(--moss-l);margin:12px 0 10px}
+  .hero .by{color:var(--muted);letter-spacing:.18em;margin:6px 0 24px}
+  .hero p.lead{font-size:20px;max-width:560px;margin:0 0 28px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none}
+  .btn-main{background:var(--moss);color:#0E0F0C}
+  .btn-main:hover{background:var(--moss-l);color:#0E0F0C}
+  .btn-ghost{border:1px solid var(--line);color:var(--bone)}
+  .btn-ghost:hover{border-color:var(--moss);color:var(--bone)}
+
+  section{padding:80px 0}
+  h2{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(28px,4vw,40px);margin:0 0 12px;letter-spacing:.01em}
+  .sub{color:var(--muted);margin:0 0 36px;max-width:640px}
+
+  /* Destacado */
+  .feature{display:flex;gap:32px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px}
+  .feature .cover{flex:1 1 380px;min-height:260px}
+  .feature .info{flex:1 1 380px}
+  .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.hot{border-color:var(--red);color:#FF8A80}
+  .feature h3{font-family:'Unbounded',sans-serif;font-weight:900;font-size:32px;margin:14px 0 10px;line-height:1.1}
+
+  /* Portadas provisionales: reemplazar por capturas reales */
+  .cover{border-radius:12px;background:var(--surface);border:1px dashed #3A3E31;display:flex;align-items:flex-end;padding:16px;position:relative;overflow:hidden}
+  .cover::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(135deg,transparent 0 14px,rgba(126,143,99,.06) 14px 15px)}
+  .cover span{position:relative;font-size:13px;color:var(--muted)}
+  .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cover.has-img{border:0;padding:0}
+  .feature .cover{aspect-ratio:16/9;min-height:0;align-self:flex-start}
+  .game .cover{height:auto;aspect-ratio:16/9}
+  .cover.has-img::before{display:none}
+
+  /* Lista de juegos */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .game{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .game .cover{border-radius:0;border:0;border-bottom:1px solid var(--line);height:auto;aspect-ratio:16/9}
+  .game .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .game .tag{align-self:flex-start}
+  .game h3{margin:0;font-family:'Unbounded',sans-serif;font-weight:900;font-size:20px;line-height:1.2}
+  .game p{margin:0;color:#CFCBBF;font-size:16px}
+  .genre{font-size:14px;color:var(--moss-l);font-weight:500}
+
+  /* Hoja de ruta */
+  .road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:r}
+  .road li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;counter-increment:r}
+  .road li::before{content:counter(r);font-family:'Unbounded',sans-serif;font-weight:900;font-size:28px;color:var(--moss)}
+  .road h3{margin:6px 0 6px;font-size:18px}
+  .road p{margin:0;color:var(--muted);font-size:15px}
+
+  /* Estudio */
+  .about{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+  .about img{width:280px;height:280px;border-radius:18px;object-fit:cover;flex:0 0 auto}
+  .about .txt{flex:1 1 400px}
+
+  /* Apoyo */
+  .support{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+  .support .txt{flex:1 1 420px}
+  .support h2{margin-bottom:10px}
+  .support p{margin:0 0 8px;color:#CFCBBF}
+  .support .btns{flex:0 0 auto}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:15px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .links{display:flex;gap:16px;flex-wrap:wrap}
+  .btn{justify-content:center;text-align:center}
+  .nav .sm{display:none}
+
+  /* Celular */
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    header{position:static}
+    .nav{padding:12px 18px 0;gap:8px}
+    .nav ul{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:12px;justify-content:space-between;padding:4px 0 12px;scrollbar-width:none}
+    .nav ul::-webkit-scrollbar{display:none}
+    .nav ul a{white-space:nowrap;font-size:14px}
+    .nav .lg{display:none}.nav .sm{display:inline}
+    .hero{padding:40px 0 48px}
+    .hero .wrap{flex-direction:column;align-items:center;text-align:center;gap:20px}
+    .hero-mark{width:140px;height:140px}
+    .hero-text{flex:none;width:100%}
+    .hero h1{font-size:56px}
+    .hero .games{font-size:18px;letter-spacing:.5em;margin:10px 0 8px;padding-left:.5em}
+    .steps{margin:0 auto;display:block}
+    .hero .by{margin:6px 0 20px}
+    .hero p.lead{font-size:17px;margin:0 auto 24px}
+    .btns{flex-direction:column;align-items:stretch}
+    section{padding:52px 0}
+    .sub{margin-bottom:24px}
+    .feature{padding:18px;gap:18px;border-radius:16px}
+    .feature .cover{flex:none;width:100%;min-height:0;height:auto}
+    .feature .info{flex:none;width:100%}
+    .feature h3{font-size:24px}
+    .grid{grid-template-columns:minmax(0,1fr);gap:14px}
+    .game .body{padding:16px}
+    .game h3{font-size:18px}
+    .road{grid-template-columns:minmax(0,1fr);gap:10px}
+    .road li{padding:16px 18px;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:8px}
+    .road li::before{grid-row:span 2;font-size:24px;line-height:1.2}
+    .road h3{margin:2px 0 4px}
+    .about{gap:24px}
+    .about img{width:100%;max-width:280px;height:auto;aspect-ratio:1;margin:0 auto}
+    .about .txt{flex:none;width:100%}
+    .support{padding:20px;gap:18px}
+    .support .txt,.support .btns{flex:none;width:100%}
+    footer .wrap{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="#inicio"><img src="img/favicon.svg" alt=""><span>IWANKE</span></a>
+    <ul>
+      <li><a href="#juegos">Juegos</a></li>
+      <li><a href="#ruta"><span class="lg">Hoja de ruta</span><span class="sm">Ruta</span></a></li>
+      <li><a href="#estudio">Estudio</a></li>
+      <li><a href="#apoyar">Apoyar</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="inicio">
+
+  <!-- PORTADA -->
+  <section class="hero">
+    <div class="wrap">
+      <img class="hero-mark" src="img/logo-mark.svg" alt="Símbolo de Iwanke Games: cabeza de Cthulhu con tentáculos en forma de W">
+      <div class="hero-text">
+        <h1>IWANKE</h1>
+        <div class="games">GAMES</div>
+        <svg class="steps" viewBox="0 0 220 12" aria-hidden="true"><path d="M0 10 H40 V6 H60 V2 H160 V6 H180 V10 H220" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <div class="by">by Mickcore</div>
+        <p class="lead">Juegos independientes en low poly, con historia, hechos en Colombia. RPG táctico, sigilo, mitos latinoamericanos y algún que otro tentáculo.</p>
+        <div class="btns">
+          <a class="btn btn-main" href="#juegos">Ver los juegos</a>
+          <a class="btn btn-ghost" href="https://mickcore.itch.io" rel="noopener">Jugar en itch.io</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTACADO -->
+  <section id="destacado">
+    <div class="wrap">
+      <div class="feature">
+        <div class="cover has-img">
+          <img src="img/juegos/ulferling.jpg" alt="Menú de Ulferling: guerreros alrededor de una fogata en el bosque de noche">
+        </div>
+        <div class="info">
+          <span class="tag hot">Rumbo a Steam</span>
+          <h3>Ulferling: el legado oculto</h3>
+          <p class="genre">RPG táctico y narrativo · 3D · Inglaterra, año 878</p>
+          <p>La Inglaterra de los vikingos, año 878. Juegas como Ulf, un esclavo de los daneses descendiente del linaje de Lancelot, que se gana el nombre Ulferling y lucha por recuperar su lugar entre el rey Alfred y los invasores del norte. Recorre libremente el mapa, reúne una banda de compañeros y mercenarios, pelea en combates por turnos y desentierra el secreto de su origen y el de Excalibur.</p>
+          <div class="btns" style="margin-top:20px">
+            <!-- Cuando tengas la página de Steam, pon aquí su enlace -->
+            <a class="btn btn-main" href="#contacto">Agrégalo a tu lista de deseos</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JUEGOS -->
+  <section id="juegos" style="padding-top:0">
+    <div class="wrap">
+      <h2>Juegos</h2>
+      <p class="sub">Todo lo que se está cocinando en el estudio. Los primeros salen en itch.io; Ulferling va para Steam.</p>
+      <div class="grid">
+
+        <article class="game">
+          <div class="cover has-img"><img src="img/juegos/pixeles-y-pesos.jpg" alt="Pixeles y Pesos: Tiempos difíciles, una oficina vista desde arriba"></div>
+          <div class="body">
+            <span class="tag">En desarrollo</span>
+            <h3>Pixeles y Pesos: Tiempos difíciles</h3>
+            <p class="genre">Tycoon · estudio de videojuegos · humor</p>
+            <p>Dirige un estudio de videojuegos en Latinoamérica: empieza en 1980 en el garaje de tu mamá y llega a 2025 convertido en leyenda, sobreviviendo a la piratería, la inflación y las devaluaciones. <em>Latinoamérica, 1980. El talento sobra; los dólares no.</em></p>
+          </div>
+        </article>
+
+        <article class="game">
+          <div class="cover has-img"><img src="img/juegos/gresca.jpg" alt="Gresca: Sagas del Fiordo, un pueblo junto al fiordo"></div>
+          <div class="body">
+            <span class="tag">En desarrollo</span>
+            <h3>Gresca: Sagas del Fiordo</h3>
+            <p class="genre">Simulador de colonia 3D · linaje familiar · tragicomedia</p>
+            <p>Haz crecer el asentamiento de una familia en un fiordo del norte a lo largo de los siglos: vikingos, señores feudales, forajidos del bosque, una guerra por el trono y una era de magia. Si muere el cabeza de familia, sigues con un heredero, y lo que deja cada generación, como el apellido, la fama o una espada maldita, lo encuentra la siguiente.</p>
+          </div>
+        </article>
+
+        <article class="game">
+          <div class="cover has-img"><img src="img/juegos/opus-88.jpg" alt="Opus 88 Piano Battle: niveles de práctica con jefes musicales"></div>
+          <div class="body">
+            <span class="tag">En desarrollo</span>
+            <h3>Opus 88: Piano Battle</h3>
+            <p class="genre">Juego web · música · aprende piano</p>
+            <p>Conecta tu piano digital por USB (o usa el teclado del PC) y toca las notas que caen, evaluadas en tiempo real. Sube por 10 niveles, de "Primeras teclas" a "Gala final", con Bach, Beethoven, Chopin y más, vence a la obra jefe de cada nivel y reta a tus amigos a tocar contra tu "fantasma".</p>
+          </div>
+        </article>
+
+        <article class="game">
+          <div class="cover has-img"><img src="img/juegos/vereda-maldita.svg" alt="Logo temporal de Vereda Maldita: Mitos de Colombia"></div>
+          <div class="body">
+            <span class="tag">En desarrollo</span>
+            <h3>Vereda Maldita: Mitos de Colombia</h3>
+            <p class="genre">RPG de acción · roguelike · pixel art</p>
+            <p>Como el Rezandero o la Rezandera, defiende una vereda del campo colombiano de los espantos del monte. De día exploras la selva, cazas espantos y rescatas aldeanos; de noche proteges la vereda. Cada luna llena llega un jefe como la Madremonte, el Mohán o el Silbón. <em>De día los cazas. De noche te cazan a ti.</em></p>
+          </div>
+        </article>
+
+        <article class="game">
+          <div class="cover has-img"><img src="img/juegos/horas-extra.jpg" alt="Horas Extra: logo de un reloj mitad moderno, mitad medieval"></div>
+          <div class="body">
+            <span class="tag">En desarrollo</span>
+            <h3>Horas Extra</h3>
+            <p class="genre">RPG de acción · supervivencia · tercera persona</p>
+            <p>Andrés, un oficinista, muere de agotamiento y despierta en el siglo X como Tomás, un siervo de Velmora. Con lo que aprendió en su última semana, trabaja la tierra, inventa y busca su libertad, sin que la iglesia vea brujería en lo que hace. <em>Moriste trabajando; ahora te toca un segundo turno.</em></p>
+          </div>
+        </article>
+
+        <article class="game">
+          <div class="cover has-img"><img src="img/juegos/bochica.svg" alt="Logo temporal de Bochica: El Regreso"></div>
+          <div class="body">
+            <span class="tag">En desarrollo</span>
+            <h3>Bochica: El Regreso</h3>
+            <p class="genre">2D pixel art · ciudad · ciencia · defensa · combate por turnos</p>
+            <p>Un ingeniero de Suesca del 2026 despierta en 1525, en plena Conquista. Con ciencia al estilo de Dr. Stone ayuda a los muiscas: organiza la aldea, investiga cal, medicina, hierro y pólvora, defiende el pueblo de las oleadas españolas y une a los pueblos de la región en expediciones por turnos.</p>
+          </div>
+        </article>
+
+        <article class="game">
+          <div class="cover has-img"><img src="img/juegos/bochinche.svg" alt="Logo temporal de Bochinche: Crónicas del Valle"></div>
+          <div class="body">
+            <span class="tag">En desarrollo</span>
+            <h3>Bochinche: Crónicas del Valle</h3>
+            <p class="genre">Colonia · historia familiar · tragicomedia</p>
+            <p>Guía a una familia que funda un pueblo en un valle colombiano y lo hace crecer a través de las épocas: la Conquista muisca, la Colonia, un palenque cimarrón escondido en la ciénaga, la Patria Boba y más.</p>
+          </div>
+        </article>
+
+        <article class="game">
+          <div class="cover has-img"><img src="img/juegos/crownless.svg" alt="Logo temporal de Crownless"></div>
+          <div class="body">
+            <span class="tag">En desarrollo</span>
+            <h3>Crownless</h3>
+            <p class="genre">RPG medieval · mercenarios · combate táctico por escuadras</p>
+            <p>Crea a tu protagonista y lidera una banda de mercenarios por un mundo con niebla, comida y campamentos. Comercia y recluta en aldeas y castillos, acepta misiones de los señores y pelea por escuadras en una cuadrícula. Tu reputación en cada pueblo cambia precios y misiones.</p>
+          </div>
+        </article>
+
+        <article class="game">
+          <div class="cover has-img"><img src="img/juegos/intocables.svg" alt="Logo temporal de Intocables"></div>
+          <div class="body">
+            <span class="tag">En desarrollo</span>
+            <h3>Intocables</h3>
+            <p class="genre">Metroidvania satírico · acción gótica</p>
+            <p>Elías Varga, un actor encasillado como mesías, se infiltra en la gala de Isla Halcyon, el refugio de la élite más poderosa del mundo. Sus poderes son los papeles que interpretó: cada guion que recupera desbloquea un nuevo Rol que le abre otra parte de la isla.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOJA DE RUTA -->
+  <section id="ruta" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <h2>Hoja de ruta 2027</h2>
+      <p class="sub">Un año para cerrar lo que está avanzado y abrir lo que viene.</p>
+      <ol class="road">
+        <li><h3>Terminar lo avanzado</h3><p>Ulferling, Pixeles y Pesos y Gresca. Ulferling, a Steam.</p></li>
+        <li><h3>Saga precolombina</h3><p>Bochica, Bochinche y Vereda Maldita, con arte propio de nuestras culturas.</p></li>
+        <li><h3>Retomar ideas</h3><p>Horas Extra, Crownless e Intocables.</p></li>
+        <li><h3>Tres proyectos nuevos</h3><p>Investigación, sigilo y espadas. Por anunciar.</p></li>
+        <li><h3>La gran obra</h3><p>Un mundo abierto que junta todo lo aprendido.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ESTUDIO -->
+  <section id="estudio">
+    <div class="wrap about">
+      <img src="img/mickcore-cthulhu.gif" alt="Mickcore transformándose en Cthulhu, la intro del estudio">
+      <div class="txt">
+        <h2>El estudio</h2>
+        <p>Iwanke Games es el estudio de <strong>Mickcore</strong>, un desarrollador independiente de Colombia. Hacemos juegos low poly que tienen historia: personajes que empiezan desde abajo, conspiraciones, mitos latinoamericanos y mundos que se pueden recorrer.</p>
+        <p>El nombre viene de la laguna de Iguaque, de donde sale Bachué en la leyenda muisca y adonde vuelve convertida en serpiente. Como el logo: algo sale de lo profundo y se transforma.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APOYAR -->
+  <section id="apoyar" style="padding-top:0">
+    <div class="wrap">
+      <div class="support">
+        <div class="txt">
+          <h2>Apoya el desarrollo</h2>
+          <p>Iwanke Games lo hace una sola persona. Si te gustan estos juegos y quieres que sigan saliendo, puedes apoyarlos en itch.io: descarga los juegos y paga lo que quieras, o deja una donación en la página de cada uno.</p>
+          <p>Cada aporte va directo a nuevos assets, música y tiempo de desarrollo.</p>
+        </div>
+        <div class="btns">
+          <a class="btn btn-main" href="https://mickcore.itch.io" rel="noopener">Apoyar en itch.io</a>
+          <!-- Pendiente: botón de donación directa (por ejemplo, Ko-fi). Cuando tengas el enlace, quita los signos de comentario:
+          <a class="btn btn-ghost" href="[ENLACE DE DONACIÓN]" rel="noopener">Donar directamente</a>
+          -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" style="padding-top:0">
+    <div class="wrap">
+      <h2>Contacto</h2>
+      <p class="sub">Prensa, creadores de contenido o jugadores: escríbenos a <a href="mailto:iwankegames@gmail.com">iwankegames@gmail.com</a>.</p>
+      <div class="btns">
+        <a class="btn btn-main" href="mailto:iwankegames@gmail.com">Escribir un correo</a>
+        <a class="btn btn-ghost" href="https://mickcore.itch.io" rel="noopener">itch.io</a>
+        <!-- Agrega más redes: copia este botón y cambia el enlace y el nombre -->
+        <a class="btn btn-ghost" href="https://www.instagram.com/luismiguel.software/" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2027 Iwanke Games · by Mickcore</span>
+    <div class="links">
+      <a href="#juegos">Juegos</a>
+      <a href="https://mickcore.itch.io" rel="noopener">itch.io</a>
+      <a href="https://www.instagram.com/luismiguel.software/" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

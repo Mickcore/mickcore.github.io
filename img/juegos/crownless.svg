@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#1B2230"/>
+  <g transform="translate(640 250)" fill="#B8BFC9" stroke="#1B2230" stroke-width="6">
+    <path d="M-150 60 L-150 -40 L-90 10 L-30 -80 L0 -20 L-10 60 Z"/>
+    <path d="M150 60 L150 -40 L90 10 L30 -80 L14 -12 L26 60 Z" transform="rotate(10 90 60) translate(16 10)"/>
+    <rect x="-160" y="60" width="150" height="26" fill="#8E96A3"/>
+    <rect x="18" y="70" width="150" height="26" fill="#8E96A3" transform="rotate(10 90 80)"/>
+  </g>
+  <g fill="#C0392B"><circle cx="560" cy="282" r="9"/><circle cx="742" cy="300" r="9"/></g>
+  <text x="640" y="500" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="120" font-weight="700" fill="#E6E9EE" letter-spacing="14">CROWNLESS</text>
+  <line x1="420" y1="545" x2="860" y2="545" stroke="#8E96A3" stroke-width="3"/>
+</svg>

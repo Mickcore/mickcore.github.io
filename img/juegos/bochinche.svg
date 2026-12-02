@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#E7D9B0"/>
+  <path d="M0 420 Q320 300 640 390 T1280 360 V720 H0Z" fill="#7C9A55"/>
+  <path d="M0 500 Q400 420 760 480 T1280 470 V720 H0Z" fill="#5E7D3E"/>
+  <path d="M0 590 Q500 540 1280 590 V720 H0Z" fill="#46622C"/>
+  <g transform="translate(860 420)"><polygon points="0,-70 60,0 -60,0" fill="#8A5A2B"/><rect x="-45" y="0" width="90" height="55" fill="#C9A06A"/><rect x="-12" y="20" width="24" height="35" fill="#5A3A1A"/></g>
+  <g transform="translate(990 450) scale(.7)"><polygon points="0,-70 60,0 -60,0" fill="#8A5A2B"/><rect x="-45" y="0" width="90" height="55" fill="#C9A06A"/></g>
+  <text x="90" y="230" font-family="Georgia,'Times New Roman',serif" font-size="110" font-weight="700" fill="#3A2A14" letter-spacing="4">BOCHINCHE</text>
+  <text x="96" y="295" font-family="Georgia,serif" font-style="italic" font-size="40" fill="#6B4A22">Crónicas del Valle</text>
+</svg>
