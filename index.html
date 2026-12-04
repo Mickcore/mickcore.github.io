@@ -8,7 +8,10 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Iwanke Games · by Mickcore">
 <meta property="og:description" content="Juegos low poly con historia, hechos en Colombia.">
-<meta property="og:image" content="img/cthulhu.png">
+<meta property="og:image" content="https://iwankegames.com/img/cthulhu.png">
+<meta property="og:url" content="https://iwankegames.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -84,10 +87,23 @@
   .game p{margin:0;color:#CFCBBF;font-size:16px}
   .genre{font-size:14px;color:var(--moss-l);font-weight:500}
 
+  /* Próximamente */
+  .soon-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:48px 0 16px}
+  .soon-head p{margin:0;color:var(--muted);font-size:15px}
+  .soon{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+  .soon-item{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .soon-item img{width:96px;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:8px;background:var(--surface);flex:0 0 auto}
+  .soon-item div{min-width:0}
+  .soon-item h4{margin:0 0 2px;font-family:'Unbounded',sans-serif;font-weight:900;font-size:15px;line-height:1.25}
+  .soon-item .genre{margin:0 0 4px;font-size:13px}
+  .soon-item p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+
   /* Hoja de ruta */
-  .road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:r}
-  .road li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;counter-increment:r}
-  .road li::before{content:counter(r);font-family:'Unbounded',sans-serif;font-weight:900;font-size:28px;color:var(--moss)}
+  .road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .road li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .road li:first-child{border-color:var(--red)}
+  .road .when{display:block;font-family:'Unbounded',sans-serif;font-weight:900;font-size:22px;line-height:1.2;color:var(--moss-l)}
+  .road li:first-child .when{color:#FF8A80}
   .road h3{margin:6px 0 6px;font-size:18px}
   .road p{margin:0;color:var(--muted);font-size:15px}
 
@@ -138,9 +154,12 @@
     .grid{grid-template-columns:minmax(0,1fr);gap:14px}
     .game .body{padding:16px}
     .game h3{font-size:18px}
+    .soon{grid-template-columns:minmax(0,1fr)}
+    .soon-head{margin-top:36px}
+    .soon-item img{width:80px}
     .road{grid-template-columns:minmax(0,1fr);gap:10px}
-    .road li{padding:16px 18px;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:8px}
-    .road li::before{grid-row:span 2;font-size:24px;line-height:1.2}
+    .road li{padding:16px 18px}
+    .road .when{font-size:18px}
     .road h3{margin:2px 0 4px}
     .about{gap:24px}
     .about img{width:100%;max-width:280px;height:auto;aspect-ratio:1;margin:0 auto}
@@ -194,7 +213,7 @@
           <img src="img/juegos/ulferling.jpg" alt="Menú de Ulferling: guerreros alrededor de una fogata en el bosque de noche">
         </div>
         <div class="info">
-          <span class="tag hot">Rumbo a Steam</span>
+          <span class="tag hot">En Steam · enero 2027</span>
           <h3>Ulferling: el legado oculto</h3>
           <p class="genre">RPG táctico y narrativo · 3D · Inglaterra, año 878</p>
           <p>La Inglaterra de los vikingos, año 878. Juegas como Ulf, un esclavo de los daneses descendiente del linaje de Lancelot, que se gana el nombre Ulferling y lucha por recuperar su lugar entre el rey Alfred y los invasores del norte. Recorre libremente el mapa, reúne una banda de compañeros y mercenarios, pelea en combates por turnos y desentierra el secreto de su origen y el de Excalibur.</p>
@@ -211,7 +230,7 @@
   <section id="juegos" style="padding-top:0">
     <div class="wrap">
       <h2>Juegos</h2>
-      <p class="sub">Todo lo que se está cocinando en el estudio. Los primeros salen en itch.io; Ulferling va para Steam.</p>
+      <p class="sub">Lo que está más avanzado en el estudio. Los primeros salen en itch.io; Ulferling va para Steam.</p>
       <div class="grid">
 
         <article class="game">
@@ -244,81 +263,76 @@
           </div>
         </article>
 
-        <article class="game">
-          <div class="cover has-img"><img src="img/juegos/vereda-maldita.svg" alt="Logo temporal de Vereda Maldita: Mitos de Colombia"></div>
-          <div class="body">
-            <span class="tag">En desarrollo</span>
-            <h3>Vereda Maldita: Mitos de Colombia</h3>
-            <p class="genre">RPG de acción · roguelike · pixel art</p>
-            <p>Como el Rezandero o la Rezandera, defiende una vereda del campo colombiano de los espantos del monte. De día exploras la selva, cazas espantos y rescatas aldeanos; de noche proteges la vereda. Cada luna llena llega un jefe como la Madremonte, el Mohán o el Silbón. <em>De día los cazas. De noche te cazan a ti.</em></p>
-          </div>
-        </article>
-
-        <article class="game">
-          <div class="cover has-img"><img src="img/juegos/horas-extra.jpg" alt="Horas Extra: logo de un reloj mitad moderno, mitad medieval"></div>
-          <div class="body">
-            <span class="tag">En desarrollo</span>
-            <h3>Horas Extra</h3>
-            <p class="genre">RPG de acción · supervivencia · tercera persona</p>
-            <p>Andrés, un oficinista, muere de agotamiento y despierta en el siglo X como Tomás, un siervo de Velmora. Con lo que aprendió en su última semana, trabaja la tierra, inventa y busca su libertad, sin que la iglesia vea brujería en lo que hace. <em>Moriste trabajando; ahora te toca un segundo turno.</em></p>
-          </div>
-        </article>
-
-        <article class="game">
-          <div class="cover has-img"><img src="img/juegos/bochica.svg" alt="Logo temporal de Bochica: El Regreso"></div>
-          <div class="body">
-            <span class="tag">En desarrollo</span>
-            <h3>Bochica: El Regreso</h3>
-            <p class="genre">2D pixel art · ciudad · ciencia · defensa · combate por turnos</p>
-            <p>Un ingeniero de Suesca del 2026 despierta en 1525, en plena Conquista. Con ciencia al estilo de Dr. Stone ayuda a los muiscas: organiza la aldea, investiga cal, medicina, hierro y pólvora, defiende el pueblo de las oleadas españolas y une a los pueblos de la región en expediciones por turnos.</p>
-          </div>
-        </article>
-
-        <article class="game">
-          <div class="cover has-img"><img src="img/juegos/bochinche.svg" alt="Logo temporal de Bochinche: Crónicas del Valle"></div>
-          <div class="body">
-            <span class="tag">En desarrollo</span>
-            <h3>Bochinche: Crónicas del Valle</h3>
-            <p class="genre">Colonia · historia familiar · tragicomedia</p>
-            <p>Guía a una familia que funda un pueblo en un valle colombiano y lo hace crecer a través de las épocas: la Conquista muisca, la Colonia, un palenque cimarrón escondido en la ciénaga, la Patria Boba y más.</p>
-          </div>
-        </article>
-
-        <article class="game">
-          <div class="cover has-img"><img src="img/juegos/crownless.svg" alt="Logo temporal de Crownless"></div>
-          <div class="body">
-            <span class="tag">En desarrollo</span>
-            <h3>Crownless</h3>
-            <p class="genre">RPG medieval · mercenarios · combate táctico por escuadras</p>
-            <p>Crea a tu protagonista y lidera una banda de mercenarios por un mundo con niebla, comida y campamentos. Comercia y recluta en aldeas y castillos, acepta misiones de los señores y pelea por escuadras en una cuadrícula. Tu reputación en cada pueblo cambia precios y misiones.</p>
-          </div>
-        </article>
-
-        <article class="game">
-          <div class="cover has-img"><img src="img/juegos/intocables.svg" alt="Logo temporal de Intocables"></div>
-          <div class="body">
-            <span class="tag">En desarrollo</span>
-            <h3>Intocables</h3>
-            <p class="genre">Metroidvania satírico · acción gótica</p>
-            <p>Elías Varga, un actor encasillado como mesías, se infiltra en la gala de Isla Halcyon, el refugio de la élite más poderosa del mundo. Sus poderes son los papeles que interpretó: cada guion que recupera desbloquea un nuevo Rol que le abre otra parte de la isla.</p>
-          </div>
-        </article>
-
       </div>
+
+      <div class="soon-head">
+        <span class="tag">Próximamente</span>
+        <p>En etapa inicial. Irán apareciendo aquí a medida que avancen.</p>
+      </div>
+      <ul class="soon">
+        <li class="soon-item">
+          <img src="img/juegos/vereda-maldita.svg" alt="" loading="lazy">
+          <div>
+            <h4>Vereda Maldita: Mitos de Colombia</h4>
+            <p class="genre">RPG de acción · roguelike</p>
+            <p>Defiende una vereda del campo colombiano de la Madremonte, el Mohán y el Silbón.</p>
+          </div>
+        </li>
+        <li class="soon-item">
+          <img src="img/juegos/bochica.svg" alt="" loading="lazy">
+          <div>
+            <h4>Bochica: El Regreso</h4>
+            <p class="genre">Pixel art · ciudad · ciencia</p>
+            <p>Un ingeniero de 2026 despierta en 1525 y ayuda a los muiscas con ciencia.</p>
+          </div>
+        </li>
+        <li class="soon-item">
+          <img src="img/juegos/bochinche.svg" alt="" loading="lazy">
+          <div>
+            <h4>Bochinche: Crónicas del Valle</h4>
+            <p class="genre">Colonia · historia familiar</p>
+            <p>Una familia funda un pueblo en un valle colombiano y lo ve crecer por siglos.</p>
+          </div>
+        </li>
+        <li class="soon-item">
+          <img src="img/juegos/horas-extra.jpg" alt="" loading="lazy">
+          <div>
+            <h4>Horas Extra</h4>
+            <p class="genre">RPG de acción · supervivencia</p>
+            <p>Un oficinista muere de agotamiento y renace como siervo en el siglo X.</p>
+          </div>
+        </li>
+        <li class="soon-item">
+          <img src="img/juegos/crownless.svg" alt="" loading="lazy">
+          <div>
+            <h4>Crownless</h4>
+            <p class="genre">RPG medieval · mercenarios</p>
+            <p>Lidera una banda de mercenarios y pelea por escuadras en un mundo con niebla.</p>
+          </div>
+        </li>
+        <li class="soon-item">
+          <img src="img/juegos/intocables.svg" alt="" loading="lazy">
+          <div>
+            <h4>Intocables</h4>
+            <p class="genre">Metroidvania satírico</p>
+            <p>Un actor encasillado como mesías se infiltra en la gala de la élite mundial.</p>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 
   <!-- HOJA DE RUTA -->
   <section id="ruta" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
     <div class="wrap">
-      <h2>Hoja de ruta 2027</h2>
-      <p class="sub">Un año para cerrar lo que está avanzado y abrir lo que viene.</p>
+      <h2>Hoja de ruta 2027–2030</h2>
+      <p class="sub">El plan del estudio para los próximos años. Las fechas son aproximadas: es un estudio de una sola persona y cada juego sale cuando esté listo.</p>
       <ol class="road">
-        <li><h3>Terminar lo avanzado</h3><p>Ulferling, Pixeles y Pesos y Gresca. Ulferling, a Steam.</p></li>
-        <li><h3>Saga precolombina</h3><p>Bochica, Bochinche y Vereda Maldita, con arte propio de nuestras culturas.</p></li>
-        <li><h3>Retomar ideas</h3><p>Horas Extra, Crownless e Intocables.</p></li>
-        <li><h3>Tres proyectos nuevos</h3><p>Investigación, sigilo y espadas. Por anunciar.</p></li>
-        <li><h3>La gran obra</h3><p>Un mundo abierto que junta todo lo aprendido.</p></li>
+        <li><span class="when">Enero 2027</span><h3>Ulferling en Steam</h3><p>Lanzamiento del primer juego grande del estudio.</p></li>
+        <li><span class="when">2027</span><h3>Tres lanzamientos más</h3><p>Pixeles y Pesos, Gresca y Opus 88 van saliendo a lo largo del año.</p></li>
+        <li><span class="when">2028</span><h3>Saga precolombina</h3><p>Vereda Maldita, Bochica y Bochinche bien avanzados, con arte propio de nuestras culturas.</p></li>
+        <li><span class="when">2029</span><h3>Retomar ideas</h3><p>Horas Extra, Crownless e Intocables, y tres proyectos nuevos: investigación, sigilo y espadas.</p></li>
+        <li><span class="when">2030</span><h3>La gran obra</h3><p>Un mundo abierto que junta todo lo aprendido.</p></li>
       </ol>
     </div>
   </section>
@@ -362,8 +376,14 @@
       <div class="btns">
         <a class="btn btn-main" href="mailto:iwankegames@gmail.com">Escribir un correo</a>
         <a class="btn btn-ghost" href="https://mickcore.itch.io" rel="noopener">itch.io</a>
-        <!-- Agrega más redes: copia este botón y cambia el enlace y el nombre -->
+        <!-- Cambia este enlace por el Instagram del estudio cuando lo crees -->
         <a class="btn btn-ghost" href="https://www.instagram.com/luismiguel.software/" rel="noopener">Instagram</a>
+        <!-- Redes del estudio: cuando tengas cada cuenta, pon su enlace y quita los signos de comentario
+        <a class="btn btn-ghost" href="[ENLACE DE TIKTOK]" rel="noopener">TikTok</a>
+        <a class="btn btn-ghost" href="[ENLACE DE YOUTUBE]" rel="noopener">YouTube</a>
+        <a class="btn btn-ghost" href="[ENLACE DE X]" rel="noopener">X</a>
+        <a class="btn btn-ghost" href="[ENLACE DE DISCORD]" rel="noopener">Discord</a>
+        -->
       </div>
     </div>
   </section>
@@ -372,7 +392,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2027 Iwanke Games · by Mickcore</span>
+    <span>© 2026 Iwanke Games · by Mickcore</span>
     <div class="links">
       <a href="#juegos">Juegos</a>
       <a href="https://mickcore.itch.io" rel="noopener">itch.io</a>
