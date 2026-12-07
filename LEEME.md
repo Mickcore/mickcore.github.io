@@ -38,9 +38,8 @@ Las imágenes están en `img/juegos/`. Bochica, Bochinche, Vereda Maldita, Crown
 
 Para actualizarla, sube de nuevo el `index.html` cambiado; se publica sola.
 
-## Más adelante: tu propio dominio (unos 10 USD al año)
+## Dominio y Google
 
-1. Compra `iwanke.com` (o el que esté libre) en Cloudflare Registrar, que lo vende a precio de costo.
-2. En GitHub: Settings › Pages › "Custom domain", escribe el dominio y guarda.
-3. En Cloudflare, en la configuración DNS del dominio, agrega los registros que indica la guía de GitHub ("Managing a custom domain for your GitHub Pages site").
-4. Cuando GitHub lo permita, activa "Enforce HTTPS".
+- La página está conectada a **iwankegames.com** (Cloudflare + GitHub Pages). No borres el archivo `CNAME` del repositorio ni los registros DNS en Cloudflare.
+- `sitemap.xml` y `robots.txt` le dicen a Google qué páginas indexar. Si agregas páginas nuevas, añádelas al sitemap.
+- El dominio está verificado en Google Search Console. No borres el registro TXT de verificación en Cloudflare.
