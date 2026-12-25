@@ -69,6 +69,11 @@
   .tag.hot{border-color:var(--red);color:#FF8A80}
   .feature h3{font-family:'Unbounded',sans-serif;font-weight:900;font-size:32px;margin:14px 0 10px;line-height:1.1}
 
+  /* Juego que ya se puede jugar */
+  .playable{margin-bottom:20px;scroll-margin-top:90px}
+  .tag.live{border-color:var(--moss);color:var(--moss-l)}
+  .playable .hint{margin:12px 0 0;font-size:14px;color:var(--muted)}
+
   /* Portadas provisionales: reemplazar por capturas reales */
   .cover{border-radius:12px;background:var(--surface);border:1px dashed #3A3E31;display:flex;align-items:flex-end;padding:16px;position:relative;overflow:hidden}
   .cover::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(135deg,transparent 0 14px,rgba(126,143,99,.06) 14px 15px)}
@@ -251,7 +256,23 @@
   <section id="juegos" style="padding-top:0">
     <div class="wrap">
       <h2>Juegos</h2>
-      <p class="sub">Lo que está más avanzado en el estudio. Los primeros salen en itch.io; Ulferling va para Steam.</p>
+      <p class="sub">Opus 88 ya se puede jugar en el navegador. Los demás están en camino: los primeros salen en itch.io y Ulferling va para Steam.</p>
+
+      <!-- YA SE PUEDE JUGAR -->
+      <article class="feature playable" id="opus88">
+        <a class="cover has-img" href="https://opus88.iwankegames.com" tabindex="-1" aria-hidden="true"><img src="img/juegos/opus-88-juego.jpg" alt=""></a>
+        <div class="info">
+          <span class="tag live">Ya puedes jugarlo · Beta</span>
+          <h3>Opus 88: Piano Battle</h3>
+          <p class="genre">Juego web · música · gratis y sin registro</p>
+          <p>Aprende piano tocando: las notas caen, tú las tocas a tiempo y al final de cada nivel te espera un jefe, del Himno a la alegría a la Fantasía-Impromptu de Chopin. Conecta tu piano por USB o usa el teclado del computador.</p>
+          <div class="btns" style="margin-top:20px">
+            <a class="btn btn-main" href="https://opus88.iwankegames.com">Jugar Opus 88</a>
+          </div>
+          <p class="hint">Para conectar un piano, ábrelo en un computador con Chrome o Edge.</p>
+        </div>
+      </article>
+
       <div class="grid">
 
         <article class="game">
@@ -313,14 +334,6 @@
             <h4>Bochinche: Crónicas del Valle</h4>
             <p class="genre">Colonia · historia familiar</p>
             <p>Una familia funda un pueblo en un valle colombiano y lo ve crecer por siglos.</p>
-          </div>
-        </li>
-        <li class="soon-item">
-          <img src="img/juegos/opus-88.jpg" alt="" loading="lazy">
-          <div>
-            <h4>Opus 88: Piano Battle</h4>
-            <p class="genre">Juego web · música</p>
-            <p>Conecta tu piano o usa el teclado y vence a Bach, Beethoven y Chopin.</p>
           </div>
         </li>
         <li class="soon-item">
